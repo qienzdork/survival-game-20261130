@@ -1,0 +1,75 @@
+/* Ember Hollow — HUD in the same ember-and-ash art as the world. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #17100a; height: 100%; overflow: hidden; }
+body { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: #f5e6c8; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 720px; background: #2c3b1e; cursor: crosshair; }
+
+/* ---- top HUD ---- */
+#hud-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between;
+  align-items: flex-start; padding: 10px 14px; pointer-events: none; }
+#vitals { background: rgba(20, 12, 6, 0.72); border: 2px solid #8a5a2b; border-radius: 10px; padding: 8px 10px; min-width: 300px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.bar-label { width: 86px; font-size: 14px; font-weight: bold; text-shadow: 1px 1px 2px #000; }
+.bar { flex: 1; height: 16px; background: #241608; border: 1px solid #6b4423; border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; border-radius: 8px; transition: width 0.15s; }
+.fill.hp { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+.fill.hunger { background: linear-gradient(90deg, #d35400, #f39c12); }
+.fill.warmth { background: linear-gradient(90deg, #e67e22, #f1c40f); }
+.bar-num { width: 30px; text-align: right; font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; }
+#clock-box { text-align: center; background: rgba(20, 12, 6, 0.72); border: 2px solid #8a5a2b; border-radius: 10px; padding: 6px 18px; }
+#day-label { font-size: 22px; font-weight: bold; letter-spacing: 2px; color: #ffd76a; text-shadow: 1px 1px 3px #000; }
+#clock-face { font-size: 20px; margin: 2px 0; }
+#clock-time { font-weight: bold; margin-left: 6px; }
+#phase-label { font-size: 13px; color: #e8c98a; }
+#score-box { background: rgba(20, 12, 6, 0.72); border: 2px solid #8a5a2b; border-radius: 10px; padding: 8px 12px;
+  font-size: 15px; line-height: 1.55; text-align: right; min-width: 150px; }
+#score-box b { color: #ffd76a; }
+
+/* ---- inventory ---- */
+#inventory { position: absolute; left: 14px; bottom: 12px; background: rgba(20, 12, 6, 0.78);
+  border: 2px solid #8a5a2b; border-radius: 10px; padding: 8px 10px; pointer-events: none; }
+.inv-title { font-weight: bold; font-size: 15px; color: #ffd76a; margin-bottom: 6px; letter-spacing: 1px; }
+.inv-slots { display: flex; gap: 6px; }
+.slot { width: 74px; background: #2b1c0e; border: 2px solid #6b4423; border-radius: 8px; padding: 5px 2px 4px;
+  text-align: center; }
+.slot .icon { display: block; font-size: 24px; line-height: 1.1; }
+.slot .name { display: block; font-size: 11px; color: #e8c98a; }
+.slot .count { display: block; font-size: 18px; font-weight: bold; color: #fff; }
+.slot.has { border-color: #ffb347; background: #3d2a12; }
+#hint-line { margin-top: 7px; font-size: 12px; color: #d8b988; }
+
+/* ---- crafting panel ---- */
+#craft-panel { position: absolute; right: 14px; bottom: 12px; background: rgba(20, 12, 6, 0.78);
+  border: 2px solid #8a5a2b; border-radius: 10px; padding: 8px 10px; width: 250px; }
+.craft-title { font-weight: bold; font-size: 15px; color: #ffd76a; margin-bottom: 6px; letter-spacing: 1px; }
+.craft-btn { display: block; width: 100%; text-align: left; margin: 4px 0; padding: 5px 8px; cursor: pointer;
+  background: #33220f; color: #f5e6c8; border: 1px solid #6b4423; border-radius: 7px; font-family: inherit; }
+.craft-btn b { display: block; font-size: 14px; }
+.craft-btn span { font-size: 11.5px; color: #d8b988; }
+.craft-btn:hover:not(:disabled) { background: #4a3016; border-color: #ffb347; }
+.craft-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.craft-btn.ready { border-color: #ffd76a; box-shadow: 0 0 8px rgba(255, 190, 60, 0.55); }
+.craft-btn.eat { background: #1e3320; }
+
+/* ---- toast ---- */
+#toast { position: absolute; left: 50%; top: 118px; transform: translateX(-50%); font-size: 19px; font-weight: bold;
+  color: #ffe9a8; text-shadow: 2px 2px 4px #000; pointer-events: none; text-align: center; }
+
+/* ---- overlays ---- */
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 6, 2, 0.72); z-index: 10; }
+.overlay.hidden { display: none; }
+.panel { max-width: 640px; background: linear-gradient(160deg, #2a1a0c, #1a1208); border: 3px solid #ffb347;
+  border-radius: 16px; padding: 30px 36px; text-align: center; box-shadow: 0 0 40px rgba(255, 140, 0, 0.35); }
+.panel h1 { font-size: 42px; letter-spacing: 3px; color: #ffb347; text-shadow: 0 0 18px rgba(255, 140, 0, 0.6); margin-bottom: 8px; }
+.tagline { font-size: 17px; font-style: italic; color: #e8c98a; margin-bottom: 14px; }
+.story { font-size: 16px; line-height: 1.55; margin-bottom: 16px; }
+.controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; text-align: left;
+  font-size: 14.5px; margin-bottom: 20px; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 12px 16px; }
+.controls-grid b { color: #ffd76a; }
+#start-btn, #restart-btn { font-size: 21px; font-weight: bold; font-family: inherit; padding: 13px 34px; cursor: pointer;
+  color: #241204; background: linear-gradient(180deg, #ffd76a, #ff9d2e); border: none; border-radius: 12px;
+  box-shadow: 0 4px 0 #a35c00, 0 0 22px rgba(255, 160, 40, 0.5); }
+#start-btn:hover, #restart-btn:hover { filter: brightness(1.1); }
+.fine { margin-top: 14px; font-size: 13px; color: #c9a86a; }

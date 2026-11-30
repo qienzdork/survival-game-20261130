@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Hollow — Survive the Ember Isles</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- Top HUD -->
+  <div id="hud-top">
+    <div id="vitals">
+      <div class="bar-row"><span class="bar-label">❤ Health</span><div class="bar"><div id="hp-fill" class="fill hp"></div></div><span id="hp-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🍖 Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🔥 Warmth</span><div class="bar"><div id="warmth-fill" class="fill warmth"></div></div><span id="warmth-num" class="bar-num">100</span></div>
+    </div>
+    <div id="clock-box">
+      <div id="day-label">DAY 1</div>
+      <div id="clock-face"><span id="sun-moon">☀️</span><span id="clock-time">06:00</span></div>
+      <div id="phase-label">Morning — gather while it is light</div>
+    </div>
+    <div id="score-box">
+      <div>🏆 Score <b id="score-num">0</b></div>
+      <div>🐺 Hounds slain <b id="slain-num">0</b></div>
+      <div>🛠️ Crafted <b id="crafted-num">0</b></div>
+    </div>
+  </div>
+
+  <!-- Inventory -->
+  <div id="inventory">
+    <div class="inv-title">🎒 Inventory</div>
+    <div class="inv-slots">
+      <div class="slot" id="slot-wood"><span class="icon">🪵</span><span class="name">Wood</span><span class="count" id="count-wood">0</span></div>
+      <div class="slot" id="slot-stone"><span class="icon">🪨</span><span class="name">Stone</span><span class="count" id="count-stone">0</span></div>
+      <div class="slot" id="slot-berry"><span class="icon">🫐</span><span class="name">Berries</span><span class="count" id="count-berry">0</span></div>
+      <div class="slot" id="slot-mushroom"><span class="icon">🍄</span><span class="name">Shroom</span><span class="count" id="count-mushroom">0</span></div>
+      <div class="slot" id="slot-spear"><span class="icon">🔱</span><span class="name">Spear</span><span class="count" id="count-spear">0</span></div>
+      <div class="slot" id="slot-stew"><span class="icon">🍲</span><span class="name">Stew</span><span class="count" id="count-stew">0</span></div>
+    </div>
+    <div id="hint-line">WASD move · Click attack · E gather · Space roll</div>
+  </div>
+
+  <!-- Crafting panel -->
+  <div id="craft-panel">
+    <div class="craft-title">🛠️ Craft</div>
+    <button class="craft-btn" id="craft-campfire" data-recipe="campfire"><b>[1] Campfire</b><span>3 🪵 + 2 🪨 — light &amp; warmth</span></button>
+    <button class="craft-btn" id="craft-spear" data-recipe="spear"><b>[2] Ember Spear</b><span>2 🪵 + 1 🪨 — fight the hounds</span></button>
+    <button class="craft-btn" id="craft-stew" data-recipe="stew"><b>[3] Berry Stew</b><span>3 🫐 + 1 🍄 — restores hunger</span></button>
+    <button class="craft-btn eat" id="eat-berry"><b>[Q] Eat Berry</b><span>+12 hunger</span></button>
+    <button class="craft-btn eat" id="eat-stew"><b>[F] Eat Stew</b><span>+45 hunger, +10 health</span></button>
+  </div>
+
+  <!-- Toast messages -->
+  <div id="toast"></div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>🔥 EMBER HOLLOW 🔥</h1>
+      <p class="tagline">A lone wanderer. A floating ember-isle. A dying volcano.</p>
+      <p class="story">By day, gather wood, stone, emberberries and mushrooms.
+      Build a campfire before dark — when the sun dies, the <b>ash hounds</b> come hunting.
+      Craft a spear. Cook a stew. Survive as many days as you can.</p>
+      <div class="controls-grid">
+        <span><b>WASD / Arrows</b> — move</span><span><b>Mouse click</b> — attack / chop</span>
+        <span><b>E</b> — gather nearby</span><span><b>Space</b> — dodge-roll</span>
+        <span><b>1 / 2 / 3</b> — craft campfire / spear / stew</span><span><b>Q / F</b> — eat berry / stew</span>
+      </div>
+      <button id="start-btn">▶ &nbsp;BEGIN THE FIRST DAY</button>
+      <p class="fine">Tip: hounds fear campfire light. Stay near the flames at night.</p>
+    </div>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>💀 THE EMBERS CLAIM YOU</h1>
+      <p class="tagline" id="gameover-stats">You survived 1 day.</p>
+      <p class="story" id="gameover-detail">Score 0 · 0 hounds slain · 0 things crafted.</p>
+      <button id="restart-btn">↻ &nbsp;TRY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
