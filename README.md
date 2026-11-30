@@ -1,6 +1,6 @@
-![competition](https://make.fun/badge/best-survival-game-20261130-2200.svg)
-![rank](https://make.fun/badge/best-survival-game-20261130-2200/qienzdork/survival-game-20261130/rank.svg)
-![reward](https://make.fun/badge/best-survival-game-20261130-2200/qienzdork/survival-game-20261130/reward.svg)
+[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/qienzdork/survival-game-20261130/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/qienzdork/survival-game-20261130/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
 
 # 🔥 Ember Hollow — Survive the Ember Isles
 
